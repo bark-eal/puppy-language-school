@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registered Puppy Students</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: #fff8f0;
+      padding: 30px;
+    }
+    h1 {
+      color: #ff6f61;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .user-box {
+      background: #ffffff;
+      border: 2px solid #ffe4d6;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px rgba(255, 175, 130, 0.2);
+    }
+    .user-box p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Registered Puppy Students</h1>
+  <div id="userList"></div>
+
+  <script>
+    const userList = document.getElementById('userList');
+    const users = JSON.parse(localStorage.getItem('puppyUsers')) || [];
+
+    if (users.length === 0) {
+      userList.innerHTML = "<p>No users registered yet.</p>";
+    } else {
+      users.forEach((user, index) => {
+        const box = document.createElement('div');
+        box.className = 'user-box';
+        box.innerHTML = `
+          <p><strong>#${index + 1}</strong></p>
+          <p><strong>Name:</strong> ${user.name}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+          <p><strong>Language:</strong> ${user.language}</p>
+          <p><strong>Puppy Owner:</strong> ${user.puppy}</p>
+        `;
+        userList.appendChild(box);
+      });
+    }
+  </script>
+</body>
+</html>

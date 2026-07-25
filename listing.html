@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listening Skills - Puppy Language School</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #FF9E6D;
+      --primary-light: #FFD8C9;
+      --secondary: #4ECDC4;
+      --accent: #FF6B6B;
+      --dark: #2A2D34;
+      --light: #F8F9FA;
+      --transition: all 0.3s ease;
+      --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      --deep-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      background: linear-gradient(135deg, #f9f5ff 0%, #f0f7ff 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      padding: 40px 20px;
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--primary-light);
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .page-header h1::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      color: var(--dark);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .header-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Navigation */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      padding: 12px 25px;
+      background: white;
+      border-radius: 50px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 2px solid var(--primary-light);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--deep-shadow);
+      background: var(--primary-light);
+    }
+
+    .nav-btn i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* Main Content */
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--primary-light);
+    }
+
+    .section-title i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-right: 15px;
+    }
+
+    .section-title h2 {
+      color: var(--dark);
+      font-size: 2rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 158, 109, 0.2);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--deep-shadow);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: var(--transition);
+    }
+
+    .card:hover::before {
+      height: 100%;
+      opacity: 0.05;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .card h3 i {
+      margin-right: 10px;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      color: #555;
+      flex-grow: 1;
+    }
+
+    audio {
+      display: block;
+      width: 100%;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin: 15px 0;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+    }
+
+    .video-container .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+      color: white;
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+
+    .video-container:hover .play-btn {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .video-container img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .more-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 10px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .more-btn:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Notes Section */
+    .notes-section {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin: 50px 0;
+      border: 1px solid rgba(255, 158, 109, 0.2);
+    }
+
+    .notes-section h2 {
+      color: var(--primary);
+      margin-bottom: 25px;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .notes-section h2 i {
+      margin-right: 15px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .note-card {
+      background: var(--primary-light);
+      border-radius: 15px;
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .note-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .note-card h3 {
+      color: var(--dark);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .note-card h3 i {
+      color: var(--secondary);
+      margin-right: 10px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+      border: 1px solid var(--primary-light);
+    }
+
+    footer p {
+      color: var(--dark);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Decorative elements */
+    .paw-print {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.1;
+      z-index: -1;
+    }
+    
+    .paw-1 { top: 10%; left: 5%; }
+    .paw-2 { top: 20%; right: 10%; }
+    .paw-3 { bottom: 15%; left: 15%; }
+    .paw-4 { bottom: 25%; right: 20%; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2.3rem;
+      }
+      
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .navigation {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .card h3 {
+        font-size: 1.3rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative paw prints -->
+  <div class="paw-print">🐾</div>
+  <div class="paw-print">🐾</div>
+  <div class="paw-print">🐾</div>
+  <div class="paw-print">🐾</div>
+
+  <div class="container">
+    <header class="page-header">
+      <div class="header-icon"><i class="fas fa-headphones"></i></div>
+      <h1>Listening Skills</h1>
+      <p>Develop your ability to understand spoken English through music, podcasts, and practical exercises</p>
+    </header>
+
+    <div class="navigation">
+      <a href="deep.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Back to Main Page</a>
+      <a href="speaking.html" class="nav-btn">Next Skill <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Music Section -->
+    <div class="section-title">
+      <i class="fas fa-music"></i>
+      <h2>Learn with Music</h2>
+    </div>
+
+    <div class="content-grid">
+      <!-- Music Card 1 -->
+      <div class="card">
+        <h3><i class="fas fa-play-circle"></i> "Count on Me" - Bruno Mars</h3>
+        <p>A great song for learning everyday vocabulary and expressions about friendship.</p>
+        <audio controls>
+          <source src="music/count.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <p class="note">Listen for: Common phrases, positive expressions</p>
+      </div>
+
+      <!-- Music Card 2 -->
+      <div class="card">
+        <h3><i class="fas fa-play-circle"></i> "Let Me Down"</h3>
+        <p>Perfect for learning descriptive vocabulary and appreciating beautiful English pronunciation.</p>
+        <audio controls>
+          <source src="music/let.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <p class="note">Listen for: Adverbs, nature vocabulary</p>
+      </div>
+
+      <!-- Music Card 3 -->
+      <div class="card">
+        <h3><i class="fas fa-play-circle"></i> "Shake It Off" - Taylor Swift</h3>
+        <p>Great for learning idioms, informal expressions, and modern slang.</p>
+        <audio controls>
+          <source src="music/shake.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <p class="note">Listen for: Idioms, informal language</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="music/music.html" class="more-btn" style="padding: 12px 30px; background: var(--primary);">
+        <i class="fas fa-search"></i> Find More Music for Learning
+      </a>
+    </div>
+
+    <!-- Podcast Section -->
+    <div class="section-title">
+      <i class="fas fa-podcast"></i>
+      <h2>Learn with Podcasts</h2>
+    </div>
+
+    <div class="content-grid">
+      <!-- Podcast 1 -->
+      <div class="card">
+        <h3><i class="fas fa-microphone-alt"></i> "6 Minute English" - BBC</h3>
+        <p>Short, interesting discussions on various topics with vocabulary explanations.</p>
+        <audio controls>
+          <source src="podcast/1.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <!-- Podcast 2 -->
+      <div class="card">
+        <h3><i class="fas fa-microphone-alt"></i> "The Daily" - New York Times</h3>
+        <p>Current events explained clearly - great for intermediate learners.</p>
+        <audio controls>
+          <source src="podcast/daily.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <!-- Podcast 3 -->
+      <div class="card">
+        <h3><i class="fas fa-microphone-alt"></i> "English Learning for Beginners"</h3>
+        <p>Specifically designed for new learners with slow, clear speech.</p>
+        <audio controls>
+          <source src="podcast/beginner.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="#" class="more-btn" style="padding: 12px 30px; background: var(--secondary);">
+        <i class="fas fa-search"></i> Find More Podcasts for Learning
+      </a>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="notes-section">
+      <h2><i class="fas fa-lightbulb"></i> Listening Tips & Notes</h2>
+      <div class="notes-grid">
+        <div class="note-card">
+          <h3><i class="fas fa-volume-up"></i> Active Listening</h3>
+          <p>Don't just hear - listen with purpose. Focus on understanding main ideas first, then details.</p>
+        </div>
+        <div class="note-card">
+          <h3><i class="fas fa-redo"></i> Repetition is Key</h3>
+          <p>Listen to the same content multiple times. Each time you'll understand more.</p>
+        </div>
+        <div class="note-card">
+          <h3><i class="fas fa-book"></i> Use Transcripts Wisely</h3>
+          <p>First listen without reading, then with the transcript to check your understanding.</p>
+        </div>
+        <div class="note-card">
+          <h3><i class="fas fa-globe"></i> Vary Your Sources</h3>
+          <p>Expose yourself to different accents - American, British, Australian, etc.</p>
+        </div>
+        <div class="note-card">
+          <h3><i class="fas fa-headphones"></i> Background Listening</h3>
+          <p>Play English content while doing other tasks to train your ears passively.</p>
+        </div>
+        <div class="note-card">
+          <h3><i class="fas fa-user-friends"></i> Practice with Partners</h3>
+          <p>Join conversation groups to practice both listening and speaking skills.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Puppy Language School. All treats reserved.</p>
+      <p>Bark, learn, and communicate with confidence!</p>
+    </footer>
+  </div>
+</body>
+</html>
